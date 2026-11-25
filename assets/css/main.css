@@ -4341,6 +4341,57 @@ body.lt-site .hero .container {
   text-transform: uppercase;
 }
 
+.partners-logos {
+  overflow: hidden;
+}
+
+.lt-partner-track {
+  display: flex;
+  width: max-content;
+  animation: lt-partners-drift 35s linear infinite;
+}
+
+.lt-partner-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+
+.lt-partner-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 180px;
+  width: 180px;
+  height: 120px;
+}
+
+.partners-logos:hover .lt-partner-track,
+.partners-logos:focus-within .lt-partner-track {
+  animation-play-state: paused;
+}
+
+@keyframes lt-partners-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-logos {
+    overflow-x: auto;
+  }
+
+  .lt-partner-track {
+    animation: none;
+  }
+
+  .lt-partner-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 .partner-logo {
   width: auto;
   max-height: 120px;
